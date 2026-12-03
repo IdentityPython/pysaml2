@@ -29,6 +29,10 @@ If you're on rhel/centos 7 you will need to install xmlsec1 and xmlsec1-openssl:
 
     yum install xmlsec1 xmlsec1-openssl
 
+If you're on SLES/openSUSE you will need to install xmlsec1::
+
+    zypper install xmlsec1
+
 Depending on how you are going to use PySAML2 you might also need
 
 * Mako

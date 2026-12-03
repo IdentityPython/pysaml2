@@ -79,6 +79,7 @@ Notice that support for xmlsec `1 1.3` was added with `v7.4.2`.
 $ apt-get install xmlsec1
 $ dnf install xmlsec1-openssl
 $ yum install xmlsec1-openssl
+$ zypper install xmlsec1
 $ pacman -S xmlsec
 ...
 ```
