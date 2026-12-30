@@ -839,10 +839,12 @@ class CryptoBackendXmlSec1(CryptoBackend):
         :param com_list: Key-value parameter list for xmlsec
         :param extra_args: Positional parameters to be appended after all
             key-value parameters
-        :result: Whatever xmlsec wrote to an --output temporary file
+        :result: Whatever xmlsec wrote to an --output temporary file (nothing for --verify)
         """
         with NamedTemporaryFile(suffix=".xml") as ntf:
-            com_list.extend(["--output", ntf.name])
+            # xmlsec1 1.3.14 and later reject --output with --verify; earlier versions ignore it
+            if "--verify" not in com_list:
+                com_list.extend(["--output", ntf.name])
             if self.version_nums >= (1, 3):
                 com_list.extend(['--lax-key-search'])
             com_list += extra_args

@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import base64
+from subprocess import Popen
 
 from pathutils import full_path
 import pytest
@@ -1075,6 +1076,34 @@ def test_sha256_signing_non_ascii_ava():
 
     s = sec.sign_statement(assertion, class_name(assertion), key_file=PRIV_KEY, node_id=assertion.id)
     assert s
+
+
+def test_output_option_is_not_passed_to_verify(monkeypatch):
+    commands = []
+
+    def recording_popen(command, *args, **kwargs):
+        commands.append(list(command))
+        return Popen(command, *args, **kwargs)
+
+    backend = sigver.CryptoBackendXmlSec1(sigver.get_xmlsec_binary())
+    monkeypatch.setattr(sigver, "Popen", recording_popen)
+    assertion = saml.Assertion(
+        id="id-1",
+        version="2.0",
+        issue_instant=time_util.instant(),
+        issuer=saml.Issuer(text="issuer"),
+        signature=sigver.pre_signature_part("id-1"),
+    )
+    node_name = class_name(assertion)
+
+    signed = backend.sign_statement(str(assertion), node_name, PRIV_KEY, "id-1")
+    assert backend.validate_signature(signed, PUB_KEY, "pem", node_name, "id-1")
+
+    sign_command, verify_command = (command for command in commands if "--version" not in command)
+    assert "--sign" in sign_command
+    assert "--output" in sign_command
+    assert "--verify" in verify_command
+    assert "--output" not in verify_command
 
 
 def test_xmlsec_output_line_parsing():
