@@ -1,6 +1,11 @@
 # Changelog
 
 
+## Unreleased
+
+- #1052 Fix signature verification with xmlsec1 1.3.14 by not passing `--output` to `--verify`
+
+
 ## v7.5.5 (2026-09-17)
 
 - Resolve CVE-2026-26007 by migrating to the from pyOpenSSL to the cryptography APIs
