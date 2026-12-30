@@ -802,10 +802,10 @@ class MetaDataLoader(MetaDataFile):
     """
 
     def __init__(self, attrc, loader_callable, cert=None, security=None, **kwargs):
-        super().__init__(attrc, **kwargs)
+        # There is no file here, so skip MetaDataFile.__init__ which requires a filename
+        InMemoryMetaData.__init__(self, attrc, security=security, **kwargs)
         self.metadata_provider_callable = self.get_metadata_loader(loader_callable)
         self.cert = cert
-        self.security = security
 
     @staticmethod
     def get_metadata_loader(func):
